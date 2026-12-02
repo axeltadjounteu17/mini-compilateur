@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="280" viewBox="0 0 470 280">
+<rect width="100%" height="100%" fill="white"/>
+<circle cx="55" cy="82" r="19" fill="white" stroke="#1d1d1d" stroke-width="1.4"/>
+<text x="55.0" y="86.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1d1d1d" text-anchor="middle">q0</text>
+<line x1="10" y1="82" x2="27" y2="82" stroke="#1d1d1d" stroke-width="1.4"/>
+<polygon points="36.0,82.0 27.0,86.0 27.0,78.0" fill="#1d1d1d"/>
+<circle cx="175" cy="82" r="19" fill="white" stroke="#1d1d1d" stroke-width="1.4"/>
+<circle cx="175" cy="82" r="15" fill="none" stroke="#1d1d1d" stroke-width="1.1"/>
+<text x="175.0" y="86.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1d1d1d" text-anchor="middle">q1</text>
+<circle cx="295" cy="82" r="19" fill="white" stroke="#1d1d1d" stroke-width="1.4"/>
+<circle cx="295" cy="82" r="15" fill="none" stroke="#1d1d1d" stroke-width="1.1"/>
+<text x="295.0" y="86.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1d1d1d" text-anchor="middle">q2</text>
+<circle cx="415" cy="82" r="19" fill="white" stroke="#1d1d1d" stroke-width="1.4"/>
+<circle cx="415" cy="82" r="15" fill="none" stroke="#1d1d1d" stroke-width="1.1"/>
+<text x="415.0" y="86.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1d1d1d" text-anchor="middle">q3</text>
+<circle cx="235" cy="212" r="19" fill="white" stroke="#1d1d1d" stroke-width="1.4"/>
+<circle cx="235" cy="212" r="15" fill="none" stroke="#1d1d1d" stroke-width="1.1"/>
+<text x="235.0" y="216.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1d1d1d" text-anchor="middle">q4</text>
+<line x1="74.0" y1="82.0" x2="148.0" y2="82.0" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="156.0,82.0 147.0,86.0 147.0,78.0" fill="#1d1d1d"/>
+<text x="115.0" y="74.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="middle">F</text>
+<line x1="194.0" y1="82.0" x2="268.0" y2="82.0" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="276.0,82.0 267.0,86.0 267.0,78.0" fill="#1d1d1d"/>
+<text x="235.0" y="74.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="middle">i</text>
+<line x1="314.0" y1="82.0" x2="388.0" y2="82.0" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="396.0,82.0 387.0,86.0 387.0,78.0" fill="#1d1d1d"/>
+<text x="355.0" y="74.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="middle">n</text>
+<line x1="70.4" y1="93.1" x2="213.1" y2="196.2" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="219.6,200.9 210.0,198.8 214.6,192.4" fill="#1d1d1d"/>
+<text x="140.3" y="164.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="end">autre</text>
+<line x1="183.0" y1="99.3" x2="223.7" y2="187.5" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="227.0,194.7 219.6,188.3 226.9,184.9" fill="#1d1d1d"/>
+<text x="188.9" y="142.3" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="end">autre</text>
+<line x1="287.0" y1="99.3" x2="246.3" y2="187.5" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="243.0,194.7 243.1,184.9 250.4,188.3" fill="#1d1d1d"/>
+<text x="281.1" y="142.3" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="start">autre</text>
+<line x1="399.6" y1="93.1" x2="256.9" y2="196.2" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="250.4,200.9 255.4,192.4 260.0,198.8" fill="#1d1d1d"/>
+<text x="329.7" y="164.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="start">L, C, _</text>
+<path d="M 244.5 228.5 C 255.9 261.4 214.1 261.4 225.5 228.5" fill="none" stroke="#1d1d1d" stroke-width="1.3"/>
+<polygon points="225.5,228.5 226.3,238.3 218.8,235.7" fill="#1d1d1d"/>
+<text x="235.0" y="272.2" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" fill="#1d1d1d" text-anchor="middle">L, C, _</text>
+<text x="175.0" y="52.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#12406b" text-anchor="middle" font-weight="bold">IDENTIFIANT</text>
+<text x="295.0" y="52.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#12406b" text-anchor="middle" font-weight="bold">IDENTIFIANT</text>
+<text x="415.0" y="40.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#12406b" text-anchor="middle" font-weight="bold">FIN</text>
+<text x="415.0" y="52.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#12406b" text-anchor="middle">(prioritaire)</text>
+<text x="262.0" y="240.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#12406b" text-anchor="start" font-weight="bold">IDENTIFIANT</text>
+</svg>

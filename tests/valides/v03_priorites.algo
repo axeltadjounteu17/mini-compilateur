@@ -1,0 +1,11 @@
+Algorithme Priorites
+Variables
+  a, b, c : Entier;
+  x : Reel;
+Debut
+  a <- 2 + 3 * 4;
+  b <- (2 + 3) * 4 - a;
+  c <- a - b - 1;
+  x <- -a + b * (c - 1) / 2.5;
+  Ecrire(x);
+Fin

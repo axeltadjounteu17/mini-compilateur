@@ -1,0 +1,6 @@
+Algorithme MauvaisReel
+Variables
+  x : Reel;
+Debut
+  x <- 12.;
+Fin

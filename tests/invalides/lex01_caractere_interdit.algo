@@ -1,0 +1,6 @@
+Algorithme Interdit
+Variables
+  x : Entier;
+Debut
+  x <- 12 # 5;
+Fin

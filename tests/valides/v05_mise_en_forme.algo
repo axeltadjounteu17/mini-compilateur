@@ -1,0 +1,13 @@
+// Surface et perimetre d'un rectangle
+Algorithme Rectangle
+Variables
+	longueur, largeur : Reel;
+	surface, perimetre : Reel;   arrondi : Entier;
+Debut
+  Lire(longueur);   Lire(largeur);
+
+  surface <- longueur * largeur;           // produit
+  perimetre <- 2 * (longueur + largeur);
+  arrondi <- Entier(surface);              // conversion explicite (D8)
+  Ecrire(surface); Ecrire(perimetre); Ecrire(arrondi);
+Fin

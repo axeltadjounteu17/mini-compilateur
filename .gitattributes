@@ -1,0 +1,8 @@
+# Fins de ligne Unix (LF) pour tous les fichiers texte, même si un membre
+# travaille sous Windows : évite les \r dans les sources et les tests.
+* text=auto eol=lf
+
+# Fichiers binaires : aucune conversion
+*.pdf  binary
+*.png  binary
+*.docx binary
