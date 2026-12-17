@@ -15,13 +15,7 @@ Debut
 Fin
 ```
 
-## État d'avancement
 
-| Semaine | Contenu | Version | État |
-|---|---|---|---|
-| S1 | Langage, tokens, analyseur lexical (`src/lexer.l`) | `v0.1-lexique` | terminé |
-| S2 | Grammaire et analyseur syntaxique (`src/parser.y`) | `v0.2-syntaxe` | à venir |
-| S3 | Table des symboles, contrôles sémantiques, tests, rapport final | `v1.0-final` | à venir |
 
 ## Prérequis
 
@@ -78,18 +72,6 @@ Ligne 5 : erreur lexicale : caractere interdit '#'.
 ALGORITHME INVALIDE
 ```
 
-En semaine 1, seule l'analyse lexicale est réalisée : un fichier sans erreur lexicale affiche `Analyse lexicale : OK`.
-
-### Codes de sortie
-
-| Code | Signification |
-|---|---|
-| 0 | algorithme valide (en semaine 1 : aucune erreur lexicale) |
-| 1 | erreur lexicale |
-| 2 | erreur syntaxique (semaine 2) |
-| 3 | erreur sémantique (semaine 3) |
-| 4 | mauvaise utilisation de la commande |
-
 ## Tests
 
 ```bash
@@ -132,19 +114,14 @@ mini-compilateur/
 
 ## Règles du langage
 
-Les choix laissés au groupe par le cahier des charges (noms des tokens, format des réels, commentaires, accents, division, conversions…) sont décrits dans [`docs/decisions.md`](docs/decisions.md). Le vérificateur applique exactement ces règles.
-
-## Équipe
-
-| Membre | Rôle |
-|---|---|
-| *(à compléter)* | Coordination et suivi |
-| *(à compléter)* | Intégration, Git, Makefile |
-| *(à compléter)* | Analyse lexicale |
-| *(à compléter)* | Analyse lexicale |
-| *(à compléter)* | Analyse syntaxique |
-| *(à compléter)* | Analyse syntaxique |
-| *(à compléter)* | Analyse sémantique |
-| *(à compléter)* | Analyse sémantique |
-| *(à compléter)* | Tests et qualité |
-| *(à compléter)* | Documentation et soutenance |
+- **Identifiants** : doivent commencer par une lettre ASCII, suivie de lettres, chiffres ou `_` (ex. `2note` et `_x` interdits). Les lettres accentuées sont interdites dans les identifiants.
+- **Nombres réels** : format `chiffres.chiffres` (ex. `12.5`). Les formes `12.` et `.5` sont invalides ; la virgule sert uniquement à séparer les noms de variables déclarées.
+- **Commentaires** : commencent par `//` jusqu'à la fin de la ligne, n'importe où dans le fichier.
+- **Mots-clés et casse** : la casse exacte est obligatoire (`fin` est un identifiant, pas le mot-clé `Fin`). Les variantes accentuées `Début`, `Réel` et `Écrire` sont acceptées.
+- **Opérateurs et moins unaire** : le moins unaire `-` est accepté avec la priorité la plus forte (ex. `x <- -a;`). Les nombres négatifs littéraux sont lus comme l'opérateur `-` suivi d'un entier (`-5`).
+- **Division et typage** : l'opérateur `/` effectue une division réelle et produit toujours un `Reel` (`n <- 7 / 2;` est invalide si `n` est `Entier`).
+- **Conversions explicites** : `Entier(expression)` et `Reel(expression)` sont disponibles (ex. `n <- Entier(r);`).
+- **Entrées / sorties** :
+  - `Ecrire` accepte une seule expression arithmétique (pas de texte entre guillemets ni de multiples arguments).
+  - `Lire` accepte une seule variable (`Lire(a, b)` est interdit).
+- **Structure d'un algorithme** : la section `Variables` est facultative, mais si elle est présente elle doit contenir au moins une déclaration. Un corps `Debut ... Fin` vide est valide.
