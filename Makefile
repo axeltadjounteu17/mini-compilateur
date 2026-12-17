@@ -1,42 +1,61 @@
-# Makefile du mini-compilateur INF 325, projet 1
+# Makefile du mini-compilateur INF325 (Projet 1)
+# Les lignes de commande des regles commencent par une TABULATION.
 #
-#   make         construit l'exécutable ./compilateur
-#   make test    construit, puis rejoue tous les tests de tests/
-#   make clean   supprime les fichiers générés
-#
-# Les sources sont dans src/. Les fichiers générés par Bison et Flex vont
-# dans build/, pour ne pas mélanger sources et fichiers produits.
+#   make            compile ./compilateur (fichiers generes dans build/)
+#   make test       compile si besoin puis lance tous les tests
+#   make demo       rejoue les demonstrations des semaines 1, 2 et 3
+#   make conflits   mesure les conflits de la grammaire ambigue (rapport S2)
+#   make memcheck   relance les tests avec AddressSanitizer (fuites, debordements)
+#   make docs       regenere les rapports (voir docs/sources/)
+#   make clean      supprime les fichiers generes
 
-CC      = gcc
-CFLAGS  = -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L -Isrc -Ibuild
-BISON   = bison
-FLEX    = flex
-BUILD   = build
-EXE     = compilateur
+CC       = gcc
+CFLAGS   = -Wall -Wextra -g
+CPPFLAGS = -Isrc -Ibuild
+BISON    = bison
+FLEX     = flex
+SANITIZE = -fsanitize=address,undefined -fno-omit-frame-pointer
 
-all: $(EXE)
+SRC   = src
+BUILD = build
 
-# 1. Bison : parser.y -> parser.tab.c et parser.tab.h (option -d)
-$(BUILD)/parser.tab.c: src/parser.y | $(BUILD)
-	$(BISON) -d -Wall -o $@ $<
-
-$(BUILD)/parser.tab.h: $(BUILD)/parser.tab.c
-
-# 2. Flex : lexer.l -> lex.yy.c. lexer.l inclut parser.tab.h : Bison passe avant Flex.
-$(BUILD)/lex.yy.c: src/lexer.l $(BUILD)/parser.tab.h | $(BUILD)
-	$(FLEX) -o $@ $<
-
-# 3. GCC : compilation des trois fichiers C et édition de liens
-$(EXE): $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c src/symbol_table.c src/symbol_table.h
-	$(CC) $(CFLAGS) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c src/symbol_table.c
+all: compilateur
 
 $(BUILD):
 	mkdir -p $(BUILD)
 
-test: $(EXE)
-	@bash tests/lancer_tests.sh
+# Bison produit parser.tab.c, parser.tab.h (tokens partages avec Flex) et parser.output
+$(BUILD)/parser.tab.c: $(SRC)/parser.y | $(BUILD)
+	$(BISON) -d -v -Wall -o $@ $<
+
+$(BUILD)/parser.tab.h: $(BUILD)/parser.tab.c ;
+
+$(BUILD)/lex.yy.c: $(SRC)/lexer.l $(BUILD)/parser.tab.h | $(BUILD)
+	$(FLEX) -o $@ $<
+
+compilateur: $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(SRC)/symbol_table.c $(SRC)/symbol_table.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(SRC)/symbol_table.c
+
+test: compilateur
+	bash tests/run_tests.sh
+
+demo: compilateur
+	bash demo.sh
+
+conflits:
+	bash docs/conflits/mesurer_conflits.sh
+
+# Executable instrumente separe : ./compilateur n'est pas modifie
+$(BUILD)/compilateur_asan: $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(SRC)/symbol_table.c $(SRC)/symbol_table.h
+	$(CC) $(CFLAGS) $(SANITIZE) $(CPPFLAGS) -o $@ $(BUILD)/parser.tab.c $(BUILD)/lex.yy.c $(SRC)/symbol_table.c
+
+memcheck: $(BUILD)/compilateur_asan
+	BIN=$(BUILD)/compilateur_asan bash tests/run_tests.sh -q
+
+docs: compilateur
+	python3 docs/sources/generer_docs.py
 
 clean:
-	rm -rf $(BUILD) $(EXE)
+	rm -rf $(BUILD) compilateur
 
-.PHONY: all test clean
+.PHONY: all test demo conflits memcheck docs clean
