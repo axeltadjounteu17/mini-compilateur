@@ -1,0 +1,45 @@
+GRAMMAIRE DU PROJET 1 : declarations et expressions arithmetiques
+
+
+G = (N, T, P, S)
+
+N = { programme, var_section, decls, decl, idlist, type, stmts, stmt, expr }
+
+T = { Algorithme, Variables, Debut, Fin, Entier, Reel, Lire, Ecrire, ID,
+      ENTIER_CONST, REEL_CONST, <-, ;, ",", :, +, -, *, /, (, ) }
+
+S = programme
+
+P (BNF) :
+  programme   ::= Algorithme ID var_section Debut stmts Fin
+  var_section ::= epsilon | Variables decls
+  decls       ::= decl | decls decl
+  decl        ::= idlist : type ;
+  idlist      ::= ID | idlist , ID
+  type        ::= Entier | Reel
+  stmts       ::= epsilon | stmts stmt
+  stmt        ::= ID <- expr ;
+                | Lire ( ID ) ;
+                | Ecrire ( expr ) ;
+  expr        ::= ENTIER_CONST | REEL_CONST | ID
+                | expr + expr | expr - expr | expr * expr | expr / expr
+                | - expr | ( expr )
+
+
+Priorites (de la plus faible a la plus forte) :
+  1. + -   (gauche)
+  2. * /   (gauche)
+  3. - unaire (droite)
+  4. parentheses
+
+Conflits : la grammaire de expr est ambigue en BNF pure ; Bison resout les
+conflits decalage/reduction avec %left PLUS MOINS, %left MULT DIV et
+%right UMOINS. Apres ces declarations : 0 conflit.
+
+Regles
+  - variable utilisee ou lue sans declaration      -> erreur
+  - variable declaree deux fois                    -> erreur
+  - Reel affecte a un Entier                       -> erreur
+  - Entier affecte a un Reel                       -> accepte (conversion implicite)
+  - type d'une operation : Reel si un operande est Reel, sinon Entier
+    (Entier / Entier reste Entier)
