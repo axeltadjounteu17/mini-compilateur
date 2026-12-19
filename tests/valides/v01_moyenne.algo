@@ -1,8 +1,0 @@
-Algorithme CalculMoyenne
-Variables
-  note1, note2, moyenne : Reel;
-Debut
-  Lire(note1); Lire(note2);
-  moyenne <- (note1 + note2) / 2;
-  Ecrire(moyenne);
-Fin

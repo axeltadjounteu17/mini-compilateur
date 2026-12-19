@@ -1,0 +1,9 @@
+Algorithme LectureEcriture
+Variables
+  note1, note2 : Reel;
+  coef : Entier;
+Debut
+  Lire(note1, note2, coef);
+  Ecrire("Moyenne ponderee : ", (note1 * coef + note2) / (coef + 1));
+  Ecrire("");
+Fin
