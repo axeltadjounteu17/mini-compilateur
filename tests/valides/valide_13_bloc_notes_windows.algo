@@ -1,0 +1,8 @@
+﻿Algorithme BlocNotes
+// Fichier enregistre par un editeur Windows : marque BOM et fins de ligne CRLF
+Variables
+  total : Reel;
+Debut
+  Lire(total);
+  Ecrire("Total : ", total * 2);
+Fin
