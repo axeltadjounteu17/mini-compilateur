@@ -1,0 +1,7 @@
+Algorithme Windows
+Variables
+  a : Reel;
+Debut
+  a <- 1.5;
+  Ecrire(a);
+Fin

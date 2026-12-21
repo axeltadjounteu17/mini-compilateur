@@ -1,8 +1,15 @@
-# Fins de ligne Unix (LF) pour tous les fichiers texte, même si un membre
-# travaille sous Windows : évite les \r dans les sources et les tests.
+# Fins de ligne LF dans le depot ET dans les copies de travail, meme sous Windows
+# (Git for Windows convertit sinon en CRLF, et un Makefile ou un script .sh
+# en CRLF ne fonctionne plus sous Linux/WSL).
 * text=auto eol=lf
 
-# Fichiers binaires : aucune conversion
-*.pdf  binary
-*.png  binary
-*.docx binary
+# Ces deux tests verifient justement les fichiers Windows (CRLF, marque BOM) :
+# leurs octets doivent rester intacts.
+tests/valides/valide_11_crlf.algo                 -text
+tests/valides/valide_13_bloc_notes_windows.algo   -text
+
+# Fichiers binaires
+*.pdf   binary
+*.png   binary
+*.docx  binary
+*.pptx  binary
