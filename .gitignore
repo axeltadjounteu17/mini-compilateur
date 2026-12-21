@@ -1,16 +1,19 @@
-# Fichiers générés par Bison, Flex et GCC : on ne les versionne jamais,
-# ils sont reconstruits par "make".
+# Fichiers generes par Bison, Flex et GCC : jamais versionnes, "make" les reconstruit
 build/
 compilateur
+compilateur.exe
 lex.yy.c
 parser.tab.c
 parser.tab.h
 parser.output
 *.o
 
-# Fichiers temporaires des éditeurs et des systèmes
+# Fichiers temporaires des editeurs et des systemes
 .vscode/
 *.swp
 *~
 .DS_Store
 Thumbs.db
+
+# Documents internes du groupe (presentation de soutenance...) : jamais publies
+prive/

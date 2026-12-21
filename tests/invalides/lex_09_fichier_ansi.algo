@@ -1,0 +1,7 @@
+Algorithme Ansi
+// Fichier enregistre en ANSI (Latin-1) : le e accent aigu tient sur un seul octet
+Variables
+  n : Entier;
+Début
+  n <- 1;
+Fin

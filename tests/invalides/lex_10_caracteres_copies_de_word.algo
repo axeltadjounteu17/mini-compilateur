@@ -1,0 +1,8 @@
+Algorithme CopieWord
+// Texte colle depuis Word : fleche et guillemets typographiques
+Variables
+  x : Entier;
+Debut
+  x ← 5;
+  Ecrire(“Bonjour”);
+Fin
