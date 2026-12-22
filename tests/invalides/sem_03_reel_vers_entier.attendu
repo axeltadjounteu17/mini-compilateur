@@ -1,0 +1,7 @@
+Analyse lexicale : OK
+Analyse syntaxique : OK
+Analyse semantique : ECHEC
+Ligne 7 : affectation incompatible : Reel vers Entier (variable n).
+Ligne 8 : affectation incompatible : Reel vers Entier (variable n).
+Ligne 9 : affectation incompatible : Reel vers Entier (variable n).
+ALGORITHME INVALIDE

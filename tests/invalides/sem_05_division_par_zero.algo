@@ -1,0 +1,10 @@
+Algorithme Sem5
+Variables
+  a, x : Reel;
+Debut
+  Lire(a);
+  x <- 5 / 0;
+  x <- a / (0.0);
+  x <- a / -0;
+  x <- a / (0 + 1);
+Fin
