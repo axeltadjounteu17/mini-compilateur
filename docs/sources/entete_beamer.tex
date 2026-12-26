@@ -1,0 +1,19 @@
+% entete_beamer.tex - Mise en forme de la presentation (pandoc --include-in-header)
+\IfFileExists{french.ldf}
+  {\usepackage[french]{babel}}
+  {\usepackage{polyglossia}\setmainlanguage{french}}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\footnotesize}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,
+  commandchars=\\\{\},fontsize=\footnotesize}
+\makeatletter
+\@ifundefined{metroset}{}{\metroset{numbering=fraction, progressbar=frametitle}}
+\makeatother
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamertemplate{caption}{\insertcaption}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
