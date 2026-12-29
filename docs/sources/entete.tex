@@ -1,0 +1,64 @@
+% entete.tex - Mise en forme commune des rapports (pandoc --include-in-header)
+% Francais : babel si le paquet texlive-lang-french est installe (cesure
+% francaise), sinon polyglossia (legendes et dates en francais, sans cesure).
+\IfFileExists{french.ldf}
+  {\usepackage[french]{babel}}
+  {\usepackage{polyglossia}\setmainlanguage{french}
+   \gappto\captionsfrench{\renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Tableau}}}
+\setlength{\emergencystretch}{3em}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\usepackage[a4paper, margin=2cm, top=2.2cm, bottom=2.2cm]{geometry}
+\usepackage{xcolor}
+\definecolor{bleu}{HTML}{1F4E79}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{bleu}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{bleu}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex}{0.6ex}
+\titlespacing*{\subsubsection}{0pt}{1.1ex plus .3ex}{0.4ex}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{black!60}INF325 -- Projet 1 : déclarations et expressions arithmétiques}
+\fancyhead[R]{\small\sffamily\color{black!60}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parskip}{0.45ex plus 0.2ex}
+\setlength{\parindent}{0pt}
+% Blocs de code et sorties : lignes longues coupees, petit corps, fond gris clair
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small,
+  frame=single,framerule=0.3pt,rulecolor=\color{black!25},framesep=1.2mm}
+\makeatletter
+\@ifundefined{Shaded}{}{\renewenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}}
+\makeatother
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,
+  commandchars=\\\{\},fontsize=\small}
+% Tableaux en petit corps
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\LTpre}{0.6ex}
+\setlength{\LTpost}{0.6ex}
+% Legendes des figures et tableaux
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\usepackage{float}
+\floatplacement{figure}{H}
+% Bloc de titre compact
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\sffamily\bfseries\color{bleu}\LARGE\@title\par}
+    \vspace{1ex}
+    {\small\@author\par}
+    \vspace{0.3ex}
+    {\small\@date\par}
+  \end{center}
+  \vspace{0.3ex}{\color{bleu}\hrule height 0.8pt}\vspace{1.5ex}%
+}
+\makeatother
