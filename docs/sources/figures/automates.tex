@@ -1,0 +1,85 @@
+% Automates finis des tokens de plusieurs caracteres (rapports S1 et final).
+% Compile par generer_docs.py : xelatex automates.tex
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}
+\usetikzlibrary{automata,positioning,arrows.meta,calc}
+
+\tikzset{
+  >={Stealth[round,length=2.6mm]},
+  every state/.style={minimum size=9mm, inner sep=1pt, thick, draw=black!80, fill=blue!6},
+  accepting/.style={double distance=1.6pt, fill=green!12},
+  initial text={},
+  lbl/.style={font=\small},
+  sym/.style={font=\ttfamily\bfseries\large},
+  sortie/.style={font=\footnotesize\bfseries\color{green!40!black}, below=1.5mm},
+  titre/.style={font=\bfseries, anchor=west},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=2.7cm, on grid, auto]
+
+  % ---------- A1 : IDENTIFIANT ----------
+  \node[titre] at (-0.9,1.9) {A1 : IDENTIFIANT ou mot-clé};
+  \node[state, initial] (a0) at (0,0) {$q_0$};
+  \node[state, accepting, right=of a0] (a1) {$q_1$};
+  \node[sortie] at (a1.south) {IDENTIFIANT};
+  \path[->, thick] (a0) edge node[lbl] {lettre} (a1)
+                   (a1) edge[loop above] node[lbl] {lettre, chiffre, \texttt{\_}} ();
+
+  % ---------- A2 : nombres ----------
+  \node[titre] at (6.6,1.9) {A2 : ENTIER et REEL};
+  \node[state, initial] (b0) at (7.5,0) {$q_0$};
+  \node[state, accepting, right=of b0] (b1) {$q_1$};
+  \node[state, right=of b1] (b2) {$q_2$};
+  \node[state, accepting, right=of b2] (b3) {$q_3$};
+  \node[sortie] at (b1.south) {ENTIER};
+  \node[sortie] at (b3.south) {REEL};
+  \path[->, thick] (b0) edge node[lbl] {chiffre} (b1)
+                   (b1) edge[loop above] node[lbl] {chiffre} ()
+                   (b1) edge node[sym] {.} (b2)
+                   (b2) edge node[lbl] {chiffre} (b3)
+                   (b3) edge[loop above] node[lbl] {chiffre} ();
+
+  % ---------- A3 : AFFECTATION ----------
+  \node[titre] at (-0.9,-2.4) {A3 : AFFECTATION};
+  \node[state, initial] (c0) at (0,-3.7) {$q_0$};
+  \node[state, right=of c0] (c1) {$q_1$};
+  \node[state, accepting, right=of c1] (c2) {$q_2$};
+  \node[sortie] at (c2.south) {AFFECTATION};
+  \path[->, thick] (c0) edge node[sym] {<} (c1)
+                   (c1) edge node[sym] {-} (c2);
+
+  % ---------- A4 : CHAINE ----------
+  \node[titre] at (6.6,-2.4) {A4 : CHAINE};
+  \node[state, initial] (d0) at (7.5,-3.7) {$q_0$};
+  \node[state, right=of d0] (d1) {$q_1$};
+  \node[state, accepting, right=of d1] (d2) {$q_2$};
+  \node[sortie] at (d2.south) {CHAINE};
+  \path[->, thick] (d0) edge node[sym] {"} (d1)
+                   (d1) edge[loop below] node[lbl] {tout sauf \texttt{"} et fin de ligne} ()
+                   (d1) edge node[sym] {"} (d2);
+
+  % ---------- A5 : DIV ou commentaire ----------
+  \node[titre] at (-0.9,-6.3) {A5 : DIV ou commentaire};
+  \node[state, initial] (e0) at (0,-8.2) {$q_0$};
+  \node[state, accepting, right=of e0] (e1) {$q_1$};
+  \node[state, accepting, right=of e1] (e2) {$q_2$};
+  \node[sortie] at (e1.south) {DIV};
+  \node[sortie, align=center] at (e2.south) {commentaire\\(ignoré)};
+  \path[->, thick] (e0) edge node[sym] {/} (e1)
+                   (e1) edge node[sym] {/} (e2)
+                   (e2) edge[loop above] node[lbl] {tout sauf fin de ligne} ();
+
+  % ---------- Legende ----------
+  \node[state, minimum size=6mm, initial, initial distance=4mm] (l0) at (8.6,-6.7) {};
+  \node[anchor=west, font=\small] at ($(l0.east)+(0.3,0)$) {état initial};
+  \node[state, accepting, minimum size=6mm] (l1) at (8.6,-7.7) {};
+  \node[anchor=west, font=\small] at ($(l1.east)+(0.3,0)$) {état final : token reconnu};
+  \node[anchor=north west, font=\small, align=left, text width=8.3cm] at (7.6,-8.4)
+    {lettre = \texttt{[a-zA-Z]}, chiffre = \texttt{[0-9]}.\\
+     Sans transition possible, le lexème se termine s'il est dans un état
+     final ; sinon c'est une erreur lexicale (par exemple \texttt{3.} reste en $q_2$ de A2).};
+\end{tikzpicture}
+\end{document}
