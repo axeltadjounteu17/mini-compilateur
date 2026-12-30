@@ -1,0 +1,6 @@
+Algorithme Lex1
+Variables
+  x : Entier;
+Debut
+  x <- 5 @ 2;
+Fin

@@ -1,0 +1,9 @@
+Analyse lexicale : OK
+Analyse syntaxique : OK
+Analyse semantique : OK
+Table des symboles :
+  Nom      Nature    Type    Portee   Ligne
+  somme    variable  Entier  globale  4
+  n        variable  Entier  globale  4
+  moyenne  variable  Reel    globale  5
+ALGORITHME VALIDE

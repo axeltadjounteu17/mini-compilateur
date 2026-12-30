@@ -1,0 +1,8 @@
+Algorithme Lex2
+Variables
+  x : Entier;
+Debut
+  x <- 1;
+  # x <- 2;
+  Ecrire(x);
+Fin
