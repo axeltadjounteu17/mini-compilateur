@@ -1,0 +1,18 @@
+% Styles communs aux arbres syntaxiques (package forest)
+\newcommand{\lex}[1]{\texttt{\textbf{#1}}}
+\forestset{
+  nt/.style={font=\itshape, inner sep=1.5pt},
+  t/.style={draw=blue!55!black, fill=blue!7, rounded corners=2pt, thick,
+            font=\scriptsize, align=center, inner sep=2.5pt},
+  vide/.style={font=\small, inner sep=1.5pt},
+  arbre vertical/.style={
+    for tree={l sep=5mm, s sep=2.5mm, edge={thick, draw=black!55}, anchor=north,
+              parent anchor=south, child anchor=north}
+  },
+  arbre horizontal/.style={
+    for tree={grow'=0, l sep=7mm, s sep=1.6mm, anchor=west, child anchor=west,
+              parent anchor=east, edge={thick, draw=black!55},
+              edge path={\noexpand\path[\forestoption{edge}]
+                 (!u.parent anchor) -- +(2.5mm,0) |- (.child anchor)\forestoption{edge label};}}
+  },
+}

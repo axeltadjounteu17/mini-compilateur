@@ -1,0 +1,4 @@
+Analyse lexicale : OK
+Analyse syntaxique : ECHEC
+Ligne 5 : chaine "douze" inattendue, attendu : identifiant, constante entiere, constante reelle, 'Entier', 'Reel', '-' ou '('.
+ALGORITHME INVALIDE

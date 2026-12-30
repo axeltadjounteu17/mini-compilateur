@@ -1,0 +1,50 @@
+% Arbre syntaxique d'un programme complet :
+%   Algorithme Test
+%   Variables
+%     n : Entier;
+%   Debut
+%     Lire(n);
+%   Fin
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{forest}
+\input{styles_arbres.tex}
+
+\begin{document}
+\begin{forest} arbre horizontal
+[programme, nt
+  [entete, nt
+    [{ALGORITHME \lex{Algorithme}}, t]
+    [{IDENTIFIANT \lex{Test}}, t]
+  ]
+  [section\_var, nt
+    [{VARIABLES \lex{Variables}}, t]
+    [liste\_decl, nt
+      [liste\_decl, nt [$\varepsilon$, vide]]
+      [decl, nt
+        [liste\_id, nt [{IDENTIFIANT \lex{n}}, t]]
+        [{DEUX\_POINTS \lex{:}}, t]
+        [type, nt [{TYPE\_ENTIER \lex{Entier}}, t]]
+        [{POINT\_VIRGULE \lex{;}}, t]
+      ]
+    ]
+  ]
+  [{DEBUT \lex{Debut}}, t]
+  [liste\_instr, nt
+    [liste\_instr, nt [$\varepsilon$, vide]]
+    [instr, nt
+      [lecture, nt
+        [{LIRE \lex{Lire}}, t]
+        [{PAREN\_OUVRANTE \lex{(}}, t]
+        [liste\_id, nt [{IDENTIFIANT \lex{n}}, t]]
+        [{PAREN\_FERMANTE \lex{)}}, t]
+        [{POINT\_VIRGULE \lex{;}}, t]
+      ]
+    ]
+  ]
+  [{FIN \lex{Fin}}, t]
+]
+\end{forest}
+\end{document}

@@ -1,0 +1,83 @@
+GRAMMAIRE DU LANGAGE - Projet 1 : declarations et expressions arithmetiques
+Mini-compilateur INF325. Grammaire implementee dans src/parser.y.
+
+G = (N, T, P, S)
+
+S = programme
+
+N = { programme, entete, section_var, liste_decl, decl, liste_id, type,
+      liste_instr, instr, affectation, lecture, ecriture, liste_sortie,
+      sortie, expr, terme, facteur }                         (17 non-terminaux)
+
+T = { IDENTIFIANT, ENTIER, REEL, CHAINE,
+      ALGORITHME, VARIABLES, DEBUT, FIN, LIRE, ECRIRE, TYPE_ENTIER, TYPE_REEL,
+      AFFECTATION, PLUS, MOINS, FOIS, DIV,
+      PAREN_OUVRANTE, PAREN_FERMANTE, DEUX_POINTS, VIRGULE, POINT_VIRGULE }
+                                                             (22 terminaux)
+
+P = les 36 productions suivantes (epsilon = mot vide)
+
+  1  programme    ::= entete section_var DEBUT liste_instr FIN
+  2  entete       ::= ALGORITHME IDENTIFIANT
+  3  section_var  ::= epsilon
+  4               |   VARIABLES liste_decl
+  5  liste_decl   ::= epsilon
+  6               |   liste_decl decl
+  7  decl         ::= liste_id DEUX_POINTS type POINT_VIRGULE
+  8  liste_id     ::= IDENTIFIANT
+  9               |   liste_id VIRGULE IDENTIFIANT
+ 10  type         ::= TYPE_ENTIER
+ 11               |   TYPE_REEL
+ 12  liste_instr  ::= epsilon
+ 13               |   liste_instr instr
+ 14  instr        ::= affectation
+ 15               |   lecture
+ 16               |   ecriture
+ 17  affectation  ::= IDENTIFIANT AFFECTATION expr POINT_VIRGULE
+ 18  lecture      ::= LIRE PAREN_OUVRANTE liste_id PAREN_FERMANTE POINT_VIRGULE
+ 19  ecriture     ::= ECRIRE PAREN_OUVRANTE liste_sortie PAREN_FERMANTE POINT_VIRGULE
+ 20  liste_sortie ::= sortie
+ 21               |   liste_sortie VIRGULE sortie
+ 22  sortie       ::= expr
+ 23               |   CHAINE
+ 24  expr         ::= expr PLUS terme
+ 25               |   expr MOINS terme
+ 26               |   terme
+ 27  terme        ::= terme FOIS facteur
+ 28               |   terme DIV facteur
+ 29               |   facteur
+ 30  facteur      ::= MOINS facteur
+ 31               |   PAREN_OUVRANTE expr PAREN_FERMANTE
+ 32               |   IDENTIFIANT
+ 33               |   ENTIER
+ 34               |   REEL
+ 35               |   TYPE_ENTIER PAREN_OUVRANTE expr PAREN_FERMANTE
+ 36               |   TYPE_REEL PAREN_OUVRANTE expr PAREN_FERMANTE
+
+PRIORITES ET ASSOCIATIVITE (exprimees par la grammaire elle-meme)
+
+  niveau   construction                     associativite   regles
+  1 fort   ( expr ), Entier( ), Reel( )     -               31, 35, 36
+  2        moins unaire  - facteur          a droite        30
+  3        *  et  /                         a gauche        27, 28
+  4 faible +  et  - binaires                a gauche        24, 25
+
+  Exemples : 2 + 3 * 4 = 2 + (3 * 4) ; 8 - 3 - 1 = (8 - 3) - 1 ;
+             8 / 4 / 2 = (8 / 4) / 2 ; -a * b = (-a) * b.
+
+  La grammaire n'est pas ambigue : Bison ne signale aucun conflit.
+  La variante ambigue (expr ::= expr PLUS expr | ...) donne 20 conflits
+  decalage/reduction sans declarations de priorite (voir docs/conflits/).
+
+REMARQUES
+
+  - Les listes sont recursives a gauche : la pile de Bison reste petite et
+    les elements sont traites dans l'ordre du texte.
+  - Les declarations ne sont permises qu'avant Debut ; la section Variables
+    est facultative et peut etre vide ; le corps Debut ... Fin peut etre vide.
+  - Les regles 35 et 36 sont les conversions explicites Entier( ) et Reel( )
+    (decision D09). Seule Entier( ) permet d'affecter un Reel a un Entier.
+  - Dans src/parser.y, la regle 17 contient une action en milieu de regle
+    apres IDENTIFIANT (regle vide $@1 pour Bison). Elle verifie la variable
+    cible avant l'expression, pour que les messages suivent l'ordre du texte.
+    Elle ne change pas le langage reconnu.
