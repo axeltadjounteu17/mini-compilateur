@@ -1,0 +1,7 @@
+Algorithme Sem1
+Variables
+  y : Entier;
+Debut
+  y <- 1;
+  x <- 5;
+Fin
