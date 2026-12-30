@@ -1,0 +1,11 @@
+Algorithme Conversion
+Variables
+  n : Entier;
+  m : Reel;
+Debut
+  Lire(n);
+  m <- n;
+  m <- 3;
+  m <- n * 2 + 0.5;
+  Ecrire(m);
+Fin

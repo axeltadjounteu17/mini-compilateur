@@ -1,0 +1,10 @@
+Algorithme Sem3
+Variables
+  n : Entier;
+  a : Reel;
+Debut
+  Lire(a);
+  n <- 2.5;
+  n <- a + 1;
+  n <- 4 / 2;
+Fin

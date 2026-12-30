@@ -1,0 +1,8 @@
+Algorithme Sem4
+Variables
+  x : Reel;
+Debut
+  Lire(x, y);
+  x <- y * 2;
+  Ecrire(y);
+Fin

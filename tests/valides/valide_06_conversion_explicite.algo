@@ -1,0 +1,9 @@
+Algorithme ConversionExplicite
+Variables
+  a : Reel;
+  n : Entier;
+Debut
+  Lire(a);
+  n <- Entier(a / 2) + 1;
+  Ecrire(n);
+Fin

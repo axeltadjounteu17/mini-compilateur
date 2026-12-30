@@ -1,0 +1,11 @@
+Algorithme Sem7
+Variables
+  a, b, a : Reel;
+  n : Entier;
+Debut
+  Lire(a);
+  total <- a + b;
+  n <- total * 2;
+  n <- a / 2;
+  Ecrire(total, inconnu + 1);
+Fin

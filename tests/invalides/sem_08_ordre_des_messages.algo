@@ -1,0 +1,7 @@
+Algorithme Sem8
+Variables
+  r : Reel;
+Debut
+  x <- r +
+       y;
+Fin

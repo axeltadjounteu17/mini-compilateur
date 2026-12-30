@@ -1,0 +1,8 @@
+Analyse lexicale : OK
+Analyse syntaxique : OK
+Analyse semantique : ECHEC
+Ligne 3 : variable a deja declaree (ligne 3).
+Ligne 7 : variable total non declaree.
+Ligne 9 : affectation incompatible : Reel vers Entier (variable n).
+Ligne 10 : variable inconnu non declaree.
+ALGORITHME INVALIDE
