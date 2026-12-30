@@ -1,0 +1,4 @@
+Analyse lexicale : OK
+Analyse syntaxique : ECHEC
+Ligne 3 : symbole ')' inattendu, attendu : identifiant, constante entiere, constante reelle, chaine, 'Entier', 'Reel', '-' ou '('.
+ALGORITHME INVALIDE

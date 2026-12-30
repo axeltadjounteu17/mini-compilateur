@@ -1,0 +1,6 @@
+Algorithme Syn11
+Variables
+  x : Reel;
+Debut
+  x <- "douze";
+Fin

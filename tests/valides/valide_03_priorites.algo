@@ -1,0 +1,11 @@
+Algorithme Priorites
+// * et / avant + et -, regroupement a gauche a priorite egale
+Variables
+  x, y : Entier;
+  r : Reel;
+Debut
+  x <- 2 + 3 * 4 - (1 + 1);
+  y <- 8 - 3 - 1;
+  r <- 8 / 4 / 2;
+  Ecrire(x, y, r);
+Fin

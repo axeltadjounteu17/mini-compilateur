@@ -1,0 +1,6 @@
+Algorithme Syn10
+Variables
+  x : Entier;
+Debut
+  Lire(x + 1);
+Fin

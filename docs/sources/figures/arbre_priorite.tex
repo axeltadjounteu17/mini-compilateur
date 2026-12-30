@@ -1,0 +1,26 @@
+% Arbre syntaxique de : x <- 1 + 2 * 3;   (priorite de * sur +)
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{forest}
+\input{styles_arbres.tex}
+
+\begin{document}
+\begin{forest} arbre vertical
+[affectation, nt
+  [{IDENTIFIANT\\\lex{x}}, t]
+  [{AFFECTATION\\\lex{<-}}, t]
+  [expr, nt
+    [expr, nt [terme, nt [facteur, nt [{ENTIER\\\lex{1}}, t]]]]
+    [{PLUS\\\lex{+}}, t]
+    [terme, nt
+      [terme, nt [facteur, nt [{ENTIER\\\lex{2}}, t]]]
+      [{FOIS\\\lex{*}}, t]
+      [facteur, nt [{ENTIER\\\lex{3}}, t]]
+    ]
+  ]
+  [{POINT\_VIRGULE\\\lex{;}}, t]
+]
+\end{forest}
+\end{document}

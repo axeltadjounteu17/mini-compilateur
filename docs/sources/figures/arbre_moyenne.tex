@@ -1,0 +1,34 @@
+% Arbre syntaxique de : moyenne <- (note1 + note2) / 2;   (demonstration S2)
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{forest}
+\input{styles_arbres.tex}
+
+\begin{document}
+\begin{forest} arbre vertical
+[affectation, nt
+  [{IDENTIFIANT\\\lex{moyenne}}, t]
+  [{AFFECTATION\\\lex{<-}}, t]
+  [expr, nt
+    [terme, nt
+      [terme, nt
+        [facteur, nt
+          [{PAREN\_OUVRANTE\\\lex{(}}, t]
+          [expr, nt
+            [expr, nt [terme, nt [facteur, nt [{IDENTIFIANT\\\lex{note1}}, t]]]]
+            [{PLUS\\\lex{+}}, t]
+            [terme, nt [facteur, nt [{IDENTIFIANT\\\lex{note2}}, t]]]
+          ]
+          [{PAREN\_FERMANTE\\\lex{)}}, t]
+        ]
+      ]
+      [{DIV\\\lex{/}}, t]
+      [facteur, nt [{ENTIER\\\lex{2}}, t]]
+    ]
+  ]
+  [{POINT\_VIRGULE\\\lex{;}}, t]
+]
+\end{forest}
+\end{document}
