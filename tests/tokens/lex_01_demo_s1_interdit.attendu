@@ -1,0 +1,7 @@
+Ligne 1 : IDENTIFIANT(x)
+Ligne 1 : AFFECTATION(<-)
+Ligne 1 : ENTIER(12)
+Ligne 1 : ERREUR LEXICALE : caractere interdit '@'.
+Ligne 1 : ENTIER(5)
+Ligne 1 : POINT_VIRGULE(;)
+Bilan : 5 token(s), 1 ligne(s), 1 erreur(s) lexicale(s)

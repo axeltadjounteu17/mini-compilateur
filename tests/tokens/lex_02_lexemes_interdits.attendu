@@ -1,0 +1,10 @@
+Ligne 1 : IDENTIFIANT(x)
+Ligne 1 : AFFECTATION(<-)
+Ligne 1 : ERREUR LEXICALE : reel mal forme '3.' : chiffre attendu apres le point.
+Ligne 1 : PLUS(+)
+Ligne 1 : ERREUR LEXICALE : reel mal forme '.5' : chiffre attendu avant le point.
+Ligne 1 : POINT_VIRGULE(;)
+Ligne 2 : ERREUR LEXICALE : identifiant invalide '2x' : un identifiant commence par une lettre.
+Ligne 2 : ERREUR LEXICALE : caractere interdit '#'.
+Ligne 2 : ERREUR LEXICALE : identifiant invalide 'année' : lettres accentuees interdites hors commentaires et chaines.
+Bilan : 4 token(s), 2 ligne(s), 5 erreur(s) lexicale(s)
