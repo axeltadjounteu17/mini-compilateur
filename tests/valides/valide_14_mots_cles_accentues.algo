@@ -1,0 +1,10 @@
+Algorithme Accents
+// Mots-cles accentues, conversion Reel(...) et espaces insecables (texte copie d un PDF)
+Variables
+  somme, n : Entier;
+  moyenne : Réel;
+Début
+  Lire(somme, n);
+  moyenne <- Reel(somme) / n;
+  Écrire("Moyenne : ", moyenne);
+Fin

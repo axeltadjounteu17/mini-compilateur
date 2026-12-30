@@ -1,167 +1,184 @@
-/*
- * lexer.l : analyseur lexical (Flex) du mini-compilateur INF 325, projet 1
- *
- * Rôle : découper le texte du fichier .algo en tokens et signaler les
- * caractères ou lexèmes interdits avec leur numéro de ligne (exigences F01, F02).
- *
- * Flex réunit toutes les expressions régulières ci-dessous en un seul automate
- * déterministe. Quand plusieurs règles peuvent s'appliquer, il choisit :
- *   1. la règle qui reconnaît le plus long préfixe de l'entrée :
- *      "Finale" est un identifiant, pas le mot-clé FIN suivi de "ale" ;
- *   2. à longueur égale, la règle écrite en premier :
- *      "Fin" est le mot-clé FIN, car les mots-clés précèdent les identifiants.
- * L'ordre des règles est donc important.
- *
- * Ce fichier ne contient que des caractères ASCII en dehors des commentaires :
- * les mots-clés accentués (décision D5) sont écrits avec les octets de leur
- * encodage UTF-8, par exemple é = \xC3\xA9.
- */
-
 %{
+/*
+ * lexer.l - Analyse lexicale (Flex)
+ *
+ * Mini-compilateur INF325, Projet 1 : declarations et expressions arithmetiques.
+ * Transforme le texte .algo en tokens pour l'analyseur syntaxique (parser.y).
+ * Pour chaque token : code du token (parser.tab.h), valeur dans yylval,
+ * ligne dans yylloc. Les erreurs lexicales sont memorisees (diag) et le
+ * lexeme fautif est ignore : l'analyse continue jusqu'a la fin du fichier.
+ *
+ * Ce fichier ne contient que des caracteres ASCII : les lettres accentuees
+ * sont ecrites avec les octets de leur codage UTF-8 en octal (e = \303\251).
+ */
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
 #include "symbol_table.h"
-#include "parser.tab.h"   /* codes des tokens, générés par "bison -d" à partir de parser.y */
+#include "parser.tab.h"
 
-/* Enregistre une erreur lexicale à la ligne courante (voir symbol_table.h). */
-#define ERREUR_LEXICALE(...) erreur(ERR_LEXICALE, yylineno, __VA_ARGS__)
+int mode_tokens = 0;     /* 1 avec l'option --tokens : chaque token est affiche */
+int ligne_prec  = 1;     /* ligne du token renvoye avant le dernier */
+int ligne_der   = 1;     /* ligne du dernier token renvoye */
+int nb_tokens   = 0;     /* nombre de tokens renvoyes */
+static char dernier_car = '\n';   /* dernier caractere lu, pour compter les lignes */
+
+const char *nom_token(int code);
+int nb_lignes(void);
+static int  tok(int code);
+static void erreur_lex(const char *fmt, ...) FORMAT_PRINTF(1, 2);
+static int  utf8_valide(const char *s, int n);
+
+/* Executee avant chaque action : position du token et dernier caractere lu */
+#define YY_USER_ACTION \
+    yylloc.first_line = yylloc.last_line = yylineno; \
+    if (yyleng > 0) dernier_car = yytext[yyleng - 1];
 %}
 
-/* noyywrap : un seul fichier en entrée, pas besoin de yywrap() ni de -lfl.
-   yylineno : Flex tient à jour le numéro de la ligne courante.
-   nounput, noinput : fonctions inutilisées (évite des avertissements de GCC).
-   8bit : accepte les octets 128 à 255 (caractères accentués en UTF-8). */
-%option noyywrap
-%option yylineno
-%option nounput noinput
-%option 8bit
+%option noyywrap yylineno nounput noinput 8bit
 
-LETTRE          [A-Za-z]
-CHIFFRE         [0-9]
-IDENT           {LETTRE}({LETTRE}|{CHIFFRE}|_)*
-ENTIER          {CHIFFRE}+
-REEL            {CHIFFRE}+"."{CHIFFRE}+
+ /* Etat du tout debut du fichier : sert a ignorer une marque BOM */
+%x VERIF_BOM
 
-/* Lexèmes interdits : identifiant qui commence par un chiffre ou par "_" */
-IDENT_INVALIDE  ({CHIFFRE}+({LETTRE}|_)|_)({LETTRE}|{CHIFFRE}|_)*
-
-/* Lettres accentuées en UTF-8 : À à ÿ (octets C3 80 à C3 BF, sauf × et ÷), Œ et œ */
-LETTRE_ACCENT   \xC3[\x80-\x96\x98-\xB6\xB8-\xBF]|\xC5[\x92\x93]
-MOT_ACCENTUE    ({LETTRE}|{LETTRE_ACCENT})({LETTRE}|{LETTRE_ACCENT}|{CHIFFRE}|_)*
-
-/* Autre caractère non ASCII : un octet de tête UTF-8 suivi de ses octets de suite */
-CAR_UTF8        [\xC0-\xFF][\x80-\xBF]*
+CHIFFRE    [0-9]
+LETTRE     [a-zA-Z]
+ID         {LETTRE}({LETTRE}|{CHIFFRE}|_)*
+ /* Lettres accentuees en UTF-8 : A grave a y trema (sauf multiplication et division), oe */
+ACCENT     \303[\200-\226\230-\266\270-\277]|\305[\222\223]
+MOT_ACCENT ({LETTRE}|{CHIFFRE}|_|{ACCENT})*{ACCENT}({LETTRE}|{CHIFFRE}|_|{ACCENT})*
+ /* Autre caractere non ASCII : octet de tete suivi de ses octets de suite */
+CAR_UTF8   [\300-\377][\200-\277]*
 
 %%
+%{
+    /* Au premier appel de yylex(), on regarde si le fichier commence par la
+       marque BOM UTF-8 (octets EF BB BF) que certains editeurs Windows ajoutent */
+    static int premier_appel = 1;
+    if (premier_appel) {
+        premier_appel = 0;
+        BEGIN(VERIF_BOM);
+    }
+%}
+<VERIF_BOM>\357\273\277   { BEGIN(INITIAL); /* marque BOM ignoree */ }
+<VERIF_BOM>(.|\n)         { yyless(0); BEGIN(INITIAL); /* pas de BOM : on relit ce caractere */ }
 
- /* ---------- Blancs et commentaires : reconnus puis ignorés ---------- */
+([ \t\r]|\302\240)+       { /* blancs ignores : \r des fins de ligne Windows (CRLF),
+                               espace insecable d'un texte copie depuis un PDF ou Word */ }
+\n                        { /* saut de ligne : yylineno est incremente par Flex */ }
+"//".*                    { /* commentaire jusqu'a la fin de la ligne */ }
 
-[ \t\r]+                { /* espaces et tabulations ; \r : fin de ligne Windows */ }
-\xC2\xA0                { /* espace insécable (texte copié d'un PDF) : traité comme un espace */ }
-\n                      { /* fin de ligne : Flex incrémente yylineno */ }
-"//".*                  { /* commentaire jusqu'à la fin de la ligne (décision D4) */ }
-\xEF\xBB\xBF            { /* BOM UTF-8, ajouté en tête de fichier par certains éditeurs */ }
+ /* Mots-cles : places avant {ID} et {MOT_ACCENT}, ils l'emportent a longueur egale.
+    Debut, Reel et Ecrire s'ecrivent aussi avec leur accent : Début, Réel, Écrire. */
+"Algorithme"              { return tok(ALGORITHME); }
+"Variables"               { return tok(VARIABLES); }
+"Debut"|D\303\251but      { return tok(DEBUT); }
+"Fin"                     { return tok(FIN); }
+"Lire"                    { return tok(LIRE); }
+"Ecrire"|\303\211crire    { return tok(ECRIRE); }
+"Entier"                  { return tok(TYPE_ENTIER); }
+"Reel"|R\303\251el        { return tok(TYPE_REEL); }
 
- /* ---------- Mots-clés : écrits avant la règle des identifiants ---------- */
+ /* Constantes, identifiants et chaines */
+{CHIFFRE}+"."{CHIFFRE}+   { yylval.reel = strtod(yytext, NULL); return tok(REEL); }
+{CHIFFRE}+                { yylval.entier = strtol(yytext, NULL, 10); return tok(ENTIER); }
+{ID}                      { yylval.chaine = dupliquer(yytext); return tok(IDENTIFIANT); }
+\"[^\"\r\n]*\"            { return tok(CHAINE); }
 
-"Algorithme"            { return ALGORITHME; }
-"Variables"             { return VARIABLES; }
-"Debut"|D\xC3\xA9but    { return DEBUT; }
-"Fin"                   { return FIN; }
-"Entier"                { return TYPE_ENTIER; }
-"Reel"|R\xC3\xA9el      { return TYPE_REEL; }
-"Lire"                  { return LIRE; }
-"Ecrire"|\xC3\x89crire  { return ECRIRE; }
+ /* Operateurs et separateurs */
+"<-"                      { return tok(AFFECTATION); }
+"+"                       { return tok(PLUS); }
+"-"                       { return tok(MOINS); }
+"*"                       { return tok(FOIS); }
+"/"                       { return tok(DIV); }
+"("                       { return tok(PAREN_OUVRANTE); }
+")"                       { return tok(PAREN_FERMANTE); }
+":"                       { return tok(DEUX_POINTS); }
+","                       { return tok(VIRGULE); }
+";"                       { return tok(POINT_VIRGULE); }
 
- /* ---------- Identifiants et constantes ---------- */
-
-{IDENT}                 { return IDENTIFIANT; }
-{REEL}                  { return REEL; }
-{ENTIER}                { return ENTIER; }
-
- /* ---------- Opérateurs et séparateurs ---------- */
-
-"<-"                    { return AFFECTATION; }
-"+"                     { return PLUS; }
-"-"                     { return MOINS; }
-"*"                     { return FOIS; }
-"/"                     { return DIVISE; }
-";"                     { return PV; }
-","                     { return VIRGULE; }
-":"                     { return DEUX_POINTS; }
-"("                     { return PAREN_OUVRANTE; }
-")"                     { return PAREN_FERMANTE; }
-
- /* ---------- Lexèmes interdits (F02) : signalés, puis ignorés ----------
-    On continue l'analyse après une erreur pour signaler toutes les erreurs
-    lexicales du fichier en une seule exécution. */
-
-{IDENT_INVALIDE}        { ERREUR_LEXICALE("identifiant invalide '%s' (un identifiant commence par une lettre)", yytext); }
-{MOT_ACCENTUE}          { ERREUR_LEXICALE("identifiant invalide '%s' (lettres accentuees interdites)", yytext); }
-{CHIFFRE}+"."           { ERREUR_LEXICALE("nombre reel mal forme '%s' (chiffre attendu apres le point)", yytext); }
-"."{CHIFFRE}+           { ERREUR_LEXICALE("nombre reel mal forme '%s' (chiffre attendu avant le point)", yytext); }
-\"[^\"\n]*\"            { ERREUR_LEXICALE("chaine de caracteres non autorisee %s", yytext); }
-"="                     { ERREUR_LEXICALE("caractere interdit '=' (l'affectation s'ecrit <-)"); }
-"<"                     { ERREUR_LEXICALE("caractere interdit '<' (l'affectation s'ecrit <-)"); }
-
-{CAR_UTF8}              {
-                            if (yyleng == 1)   /* octet isolé : fichier en Latin-1 ou Windows-1252 */
-                                ERREUR_LEXICALE("octet 0x%02X invalide (le fichier doit etre enregistre en UTF-8)",
-                                                (unsigned char) yytext[0]);
-                            else
-                                ERREUR_LEXICALE("caractere interdit '%s'", yytext);
-                        }
-
-.                       {
-                            /* Dernière règle : tout caractère qui n'appartient pas à l'alphabet. */
-                            unsigned char c = (unsigned char) yytext[0];
+ /* Lexemes interdits (la plus longue correspondance les prefere aux regles valides) */
+{CHIFFRE}+"."             { erreur_lex("reel mal forme '%s' : chiffre attendu apres le point.", yytext); }
+"."{CHIFFRE}+             { erreur_lex("reel mal forme '%s' : chiffre attendu avant le point.", yytext); }
+{CHIFFRE}+{ID}            { erreur_lex("identifiant invalide '%s' : un identifiant commence par une lettre.", yytext); }
+{MOT_ACCENT}              { erreur_lex("identifiant invalide '%s' : lettres accentuees interdites "
+                                       "hors commentaires et chaines.", yytext); }
+\"[^\"\r\n]*              { erreur_lex("chaine non fermee '%s' : guillemet fermant attendu sur la meme ligne.", yytext); }
+{CAR_UTF8}                { if (utf8_valide(yytext, yyleng))
+                                erreur_lex("caractere interdit '%s'.", yytext);
+                            else   /* fichier enregistre en ANSI (Latin-1) sous Windows */
+                                erreur_lex("octet 0x%02X invalide : le fichier doit etre enregistre en UTF-8.",
+                                           (unsigned char) yytext[0]); }
+.                         { unsigned char c = (unsigned char) yytext[0];
                             if (c >= 0x80)
-                                ERREUR_LEXICALE("octet 0x%02X invalide (le fichier doit etre enregistre en UTF-8)", c);
+                                erreur_lex("octet 0x%02X invalide : le fichier doit etre enregistre en UTF-8.", c);
                             else if (c < 32 || c == 127)
-                                ERREUR_LEXICALE("caractere de controle interdit (code %d)", c);
+                                erreur_lex("caractere de controle interdit (code %d).", c);
                             else
-                                ERREUR_LEXICALE("caractere interdit '%s'", yytext);
-                        }
+                                erreur_lex("caractere interdit '%s'.", yytext); }
 
+<<EOF>>                   { ligne_prec = ligne_der; ligne_der = yylineno; yyterminate(); }
 %%
 
-/* Nom de chaque token pour le mode --tokens (démonstration de la semaine 1). */
-static const char *nom_token(int token) {
-    switch (token) {
+/* Renvoie le token au parser ; en mode --tokens, l'affiche aussi */
+static int tok(int code) {
+    ligne_prec = ligne_der;
+    ligne_der  = yylineno;
+    nb_tokens++;
+    if (mode_tokens)
+        printf("Ligne %d : %s(%s)\n", yylineno, nom_token(code), yytext);
+    return code;
+}
+
+/* Memorise une erreur lexicale a la ligne courante (et l'affiche en mode --tokens) */
+static void erreur_lex(const char *fmt, ...) {
+    char message[400];
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(message, sizeof message, fmt, args);
+    va_end(args);
+    if (mode_tokens)
+        printf("Ligne %d : ERREUR LEXICALE : %s\n", yylineno, message);
+    diag(D_LEX, yylineno, "%s", message);
+}
+
+/* 1 si les n octets forment un seul caractere UTF-8 bien construit */
+static int utf8_valide(const char *s, int n) {
+    unsigned char c = (unsigned char) s[0];
+    int attendu = (c >= 0xF0 && c <= 0xF4) ? 4 : (c >= 0xE0) ? 3 : (c >= 0xC2) ? 2 : 0;
+    return attendu == n && c <= 0xF4;
+}
+
+/* Nombre de lignes du fichier, derniere ligne comprise meme sans '\n' final */
+int nb_lignes(void) {
+    return yylineno - 1 + (dernier_car != '\n' ? 1 : 0);
+}
+
+/* Nom affiche par le mode --tokens (table des tokens du cahier des charges) */
+const char *nom_token(int code) {
+    switch (code) {
+        case IDENTIFIANT:    return "IDENTIFIANT";
+        case ENTIER:         return "ENTIER";
+        case REEL:           return "REEL";
+        case CHAINE:         return "CHAINE";
         case ALGORITHME:     return "ALGORITHME";
         case VARIABLES:      return "VARIABLES";
         case DEBUT:          return "DEBUT";
         case FIN:            return "FIN";
-        case TYPE_ENTIER:    return "TYPE_ENTIER";
-        case TYPE_REEL:      return "TYPE_REEL";
         case LIRE:           return "LIRE";
         case ECRIRE:         return "ECRIRE";
-        case IDENTIFIANT:    return "IDENTIFIANT";
-        case ENTIER:         return "ENTIER";
-        case REEL:           return "REEL";
+        case TYPE_ENTIER:    return "TYPE_ENTIER";
+        case TYPE_REEL:      return "TYPE_REEL";
         case AFFECTATION:    return "AFFECTATION";
         case PLUS:           return "PLUS";
         case MOINS:          return "MOINS";
         case FOIS:           return "FOIS";
-        case DIVISE:         return "DIVISE";
-        case PV:             return "PV";
-        case VIRGULE:        return "VIRGULE";
-        case DEUX_POINTS:    return "DEUX_POINTS";
+        case DIV:            return "DIV";
         case PAREN_OUVRANTE: return "PAREN_OUVRANTE";
         case PAREN_FERMANTE: return "PAREN_FERMANTE";
+        case DEUX_POINTS:    return "DEUX_POINTS";
+        case VIRGULE:        return "VIRGULE";
+        case POINT_VIRGULE:  return "POINT_VIRGULE";
         default:             return "INCONNU";
     }
-}
-
-/*
- * Mode --tokens : affiche chaque token au format "Ligne 1 : IDENTIFIANT(x)".
- * yytext contient le lexème reconnu par le dernier appel à yylex().
- * Retourne le nombre de tokens reconnus.
- */
-int lister_tokens(void) {
-    int token, nb = 0;
-    while ((token = yylex()) != 0) {
-        printf("Ligne %d : %s(%s)\n", yylineno, nom_token(token), yytext);
-        nb++;
-    }
-    return nb;
 }

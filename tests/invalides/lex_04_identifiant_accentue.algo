@@ -1,0 +1,6 @@
+Algorithme Accent
+Variables
+  année : Entier;
+Debut
+  année <- 2026;
+Fin
