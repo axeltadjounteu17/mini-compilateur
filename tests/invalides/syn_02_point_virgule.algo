@@ -1,0 +1,8 @@
+Algorithme Syn2
+Variables
+  x : Entier;
+Debut
+  Lire(x);
+  x <- x + 1
+  Ecrire(x);
+Fin

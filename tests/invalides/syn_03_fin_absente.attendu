@@ -1,0 +1,4 @@
+Analyse lexicale : OK
+Analyse syntaxique : ECHEC
+Ligne 5 : fin de fichier inattendue, attendu : identifiant, 'Fin', 'Lire' ou 'Ecrire'.
+ALGORITHME INVALIDE
