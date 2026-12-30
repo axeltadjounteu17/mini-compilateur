@@ -1,0 +1,4 @@
+Analyse lexicale : OK
+Analyse syntaxique : ECHEC
+Ligne 3 : symbole ';' inattendu, attendu : 'Entier' ou 'Reel'.
+ALGORITHME INVALIDE

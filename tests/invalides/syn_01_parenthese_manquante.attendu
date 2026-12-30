@@ -1,0 +1,4 @@
+Analyse lexicale : OK
+Analyse syntaxique : ECHEC
+Ligne 6 : symbole ';' inattendu, attendu : '+', '-', '*', '/' ou ')'.
+ALGORITHME INVALIDE

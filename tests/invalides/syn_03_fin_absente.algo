@@ -1,0 +1,5 @@
+Algorithme Syn3
+Variables
+  x : Entier;
+Debut
+  x <- 1;
