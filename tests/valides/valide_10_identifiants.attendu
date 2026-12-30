@@ -1,0 +1,11 @@
+Analyse lexicale : OK
+Analyse syntaxique : OK
+Analyse semantique : OK
+Table des symboles :
+  Nom      Nature    Type    Portee   Ligne
+  Entier2  variable  Entier  globale  4
+  Reel_x   variable  Entier  globale  4
+  debut    variable  Entier  globale  4
+  FIN      variable  Entier  globale  4
+  x_1      variable  Entier  globale  4
+ALGORITHME VALIDE

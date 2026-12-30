@@ -1,0 +1,9 @@
+Algorithme Noms
+// Mots-cles sensibles a la casse : debut et FIN sont des identifiants
+Variables
+  Entier2, Reel_x, debut, FIN, x_1 : Entier;
+Debut
+  debut <- 1;
+  FIN <- debut + Entier2;
+  Ecrire(FIN, Reel_x, x_1);
+Fin

@@ -1,6 +1,0 @@
-Algorithme MauvaisNom
-Variables
-  2note : Reel;
-Debut
-  Lire(2note);
-Fin

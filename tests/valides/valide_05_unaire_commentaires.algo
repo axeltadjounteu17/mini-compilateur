@@ -1,0 +1,10 @@
+Algorithme Divers   // commentaire en fin de ligne
+// ligne de commentaire : les accents y sont permis (é, è, à)
+Variables
+  a, b : Reel; c : Entier;
+Debut
+  c <- -3;
+  a <- -(c + 1) * ((2.5 - c) / -4);
+  b <- - -a;
+  Ecrire(-b);
+Fin
