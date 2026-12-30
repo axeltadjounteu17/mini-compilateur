@@ -1,0 +1,6 @@
+Algorithme Calcul
+Variables
+  Calcul : Entier;
+Debut
+  Calcul <- 1;
+Fin

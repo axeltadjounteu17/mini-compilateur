@@ -1,0 +1,5 @@
+Analyse lexicale : OK
+Analyse syntaxique : OK
+Analyse semantique : ECHEC
+Ligne 6 : variable x non declaree.
+ALGORITHME INVALIDE

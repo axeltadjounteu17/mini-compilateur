@@ -1,0 +1,7 @@
+Algorithme Sem2
+Variables
+  x : Entier;
+  x : Reel;
+Debut
+  x <- 1;
+Fin
